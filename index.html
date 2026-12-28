@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#faf7f4,#161314);--card:light-dark(#fff,#1d191a);--raise:light-dark(#f1ebe6,#282224);--ink:light-dark(#211a1b,#f0e8e4);--sub:light-dark(#5f5354,#b0a4a3);--mute:light-dark(#75686a,#988b8b);--line:light-dark(#211a1b17,#f0e8e41a);--sel:light-dark(#fff,#443a3d);--beet:light-dark(#8a1a40,#f08fae);--on:light-dark(#fff,#2b0a16);--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light dark;--bg:light-dark(#faf7f4,#161314);--card:light-dark(#fff,#1d191a);--raise:light-dark(#f1ebe6,#282224);--ink:light-dark(#211a1b,#f0e8e4);--sub:light-dark(#5f5354,#b0a4a3);--mute:light-dark(#75686a,#988b8b);--line:light-dark(#211a1b17,#f0e8e41a);--sel:light-dark(#fff,#443a3d);--beet:light-dark(#8a1a40,#f08fae);--ease:cubic-bezier(.22,1,.36,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
@@ -42,10 +42,9 @@ li.own{grid-template-columns:minmax(0,1fr) 44px}
 .star[aria-pressed=true]{color:var(--beet)}.star[aria-pressed=true] svg{fill:currentColor}
 .go{grid-column:2/-1;align-self:end;display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--sub)}
 .own .go{grid-column:1/-1}
-.plate{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line);color:var(--beet);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;text-decoration:none;transition:background-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
-.plate:active,.btn:active{transform:scale(.97)}
+.btn:active{transform:scale(.97)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease)}
-@media(hover:hover){.plate:hover{background:var(--beet);color:var(--on);box-shadow:none}.btn:hover{background:var(--raise)}.star:hover{color:var(--beet)}}
+@media(hover:hover){.btn:hover{background:var(--raise)}.star:hover{color:var(--beet)}}
 :focus-visible{outline:2px solid var(--beet);outline-offset:2px}
 details{grid-column:1/-1}
 li details{margin-top:4px;margin-bottom:-12px}
@@ -76,7 +75,7 @@ dialog small{color:var(--sub);font-size:14px;line-height:20px;overflow-wrap:anyw
 </style>
 </head>
 <body>
-<header><h1>Русские рецепты Cook4me</h1><p>Нажмите тарелку с числом порций, и рецепт откроется в приложении Tefal</p></header>
+<header><h1>Русские рецепты Cook4me</h1><p>Рецепты открываются в приложении Tefal на&nbsp;4&nbsp;порции</p></header>
 <div class="bar">
 <input type="search" id="q" placeholder="Блюдо или продукты: курица рис" aria-label="Поиск по названию и ингредиентам" autocomplete="off">
 <div class="tabs"><button id="all" aria-pressed="true">Все</button><button id="fav" aria-pressed="false">Избранное</button></div>
@@ -120,10 +119,9 @@ const table=r=>`<table><thead><tr><th>Порций</th>${r.v.map(v=>`<th>${v[0]}
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
 const by=p=>`Фото: ${esc(p.by||'автор не указан')}, <a href="${esc(p.src)}" target="_blank" rel="noopener">Wikimedia Commons</a>, ${p.licurl?`<a href="${esc(p.licurl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>`:esc(p.lic)}`;
 const shot=i=>`<span class="shot" style="background-image:url(dishes-${(i/49|0)+1}.jpg);background-position:${i%7/6*100}% ${(i%49/7|0)/6*100}%"></span>`;
-const time=r=>{const m=(r.v||[]).map(v=>v[2]).filter(Boolean),a=Math.min(...m),b=Math.max(...m);return m.length?(a===b?a:a+'–'+b)+' мин':''};
-const row=r=>`<li${r.url?' class="own"':''}>${r.url?'':`<button class="pic" data-id="${esc(r.id)}" aria-label="Увеличить фото: ${esc(r.t)}">${shot(r.p)}</button>`}<div class="name"><b>${esc(r.t)}</b>${r.h?`<p>${esc(r.h)}</p>`:''}${time(r)?`<p>${time(r)}</p>`:''}</div><button class="star" data-id="${esc(r.id)}" aria-pressed="${saved.has(r.id)}" aria-label="В избранное: ${esc(r.t)}">${star}</button><div class="go">${r.url
-  ?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Открыть</a>`
-  :r.v.map(([n,v])=>`<a class="plate" href="${link(v)}" target="_blank" rel="noopener" aria-label="${esc(r.t)}, порций: ${n}">${n}</a>`).join('')+'<span>порций</span>'}</div>${r.i?`<details data-id="${esc(r.id)}"${open.has(r.id)?' open':''}><summary>Ингредиенты${arrow}</summary>${open.has(r.id)?table(r):''}</details>`:''}</li>`;
+const main=r=>r.v.find(v=>v[0]===4)||r.v[0];
+const time=r=>r.v&&main(r)[2]?main(r)[2]+' мин':'';
+const row=r=>`<li${r.url?' class="own"':''}>${r.url?'':`<button class="pic" data-id="${esc(r.id)}" aria-label="Увеличить фото: ${esc(r.t)}">${shot(r.p)}</button>`}<div class="name"><b>${esc(r.t)}</b>${r.h?`<p>${esc(r.h)}</p>`:''}${time(r)?`<p>${time(r)}</p>`:''}</div><button class="star" data-id="${esc(r.id)}" aria-pressed="${saved.has(r.id)}" aria-label="В избранное: ${esc(r.t)}">${star}</button><div class="go"><a class="btn" href="${esc(r.url||link(main(r)[1]))}" target="_blank" rel="noopener" aria-label="Открыть рецепт: ${esc(r.t)}">Открыть рецепт</a>${r.v&&main(r)[0]!==4?`<span>${main(r)[0]===2?'2 порции':main(r)[0]+' порций'}</span>`:''}</div>${r.i?`<details data-id="${esc(r.id)}"${open.has(r.id)?' open':''}><summary>Ингредиенты${arrow}</summary>${open.has(r.id)?table(r):''}</details>`:''}</li>`;
 const draw=()=>{
   const own=[...saved].filter(([,d])=>d.url).map(([id,d])=>({id,t:d.t,url:d.url}));
   const words=norm($('q').value).split(/[^a-zа-я0-9]+/).filter(Boolean).map(w=>' '+(w.length>4?w.slice(0,-1):w));
@@ -183,7 +181,7 @@ $('add').onclick=()=>{
 };
 $('backup').onclick=async()=>{
   if(!saved.size)return say('В избранном пока пусто');
-  const text=[...saved].map(([id,d])=>d.t+'\n'+(d.url||link(R.find(r=>r.id===id)?.v[0][1]))).join('\n\n');
+  const text=[...saved].map(([id,d])=>d.t+'\n'+(d.url||link(main(R.find(r=>r.id===id))[1]))).join('\n\n');
   try{await navigator.clipboard.writeText(text);say('Скопировано рецептов: '+saved.size)}catch{$('addurl').value=text;$('addurl').select();say('Скопируйте выделенный текст вручную')}
 };
 load();draw();
