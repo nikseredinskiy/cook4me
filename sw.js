@@ -1,4 +1,4 @@
-const CACHE = 'cook4me-a552fcc7f3';
+const CACHE = 'cook4me-b5e78509a2';
 const FILES = ['./', 'manifest.webmanifest', 'icon.png', 'dishes-1.jpg', 'dishes-2.jpg', 'dishes-3.jpg', 'dishes-4.jpg'];
 
 self.addEventListener('install', e => {
