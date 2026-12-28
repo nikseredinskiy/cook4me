@@ -1,0 +1,11 @@
+{
+  "name": "Русские рецепты Cook4me",
+  "short_name": "Cook4me",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f4",
+  "theme_color": "#faf7f4",
+  "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]
+}
